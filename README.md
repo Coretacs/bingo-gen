@@ -8,6 +8,7 @@ Erzeugt beliebig viele **unterschiedliche** Bingo-Karten direkt im Browser und l
 - **Freifeld** in der Mitte (bei ungerader Größe)
 - **Anzahl Karten** – jede Karte ist garantiert einzigartig und nummeriert
 - **Design**: Neutral oder Weihnachtlich
+- **Glückskeks-Spruch** (optional): kleiner Spruch unter jeder Karte – Liste in `sprueche.js` frei anpassbar
 - **Titel** (optional) und **1 / 2 / 4 Karten pro Seite** (2 pro Seite im Querformat nebeneinander, mit Schnittlinien)
 
 ## Spaltenregel
@@ -28,6 +29,7 @@ python -m http.server 8000
 
 ## Dateien
 - `index.html` – Oberfläche
+- `sprueche.js` – Glückskeks-Sprüche
 - `bingo.js` – Kartengenerierung (Spaltenbereiche, Zufall, Einzigartigkeit)
 - `pdf.js` – PDF-Layout und Designs (jsPDF)
 - `app.js` – Formular, Vorschau, Download

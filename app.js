@@ -5,7 +5,7 @@
   const $ = (id) => document.getElementById(id);
   const els = {
     form: $('settings'), min: $('min'), max: $('max'), size: $('size'), count: $('count'),
-    freeCenter: $('freeCenter'), design: $('design'), title: $('title'), perPage: $('perPage'),
+    freeCenter: $('freeCenter'), sayings: $('sayings'), design: $('design'), title: $('title'), perPage: $('perPage'),
     error: $('error'), status: $('status'), rangeInfo: $('rangeInfo'), preview: $('preview'),
     generate: $('generate'), shuffle: $('shuffle'),
   };
@@ -14,7 +14,7 @@
     const num = (el) => (el.value.trim() === '' ? NaN : Number(el.value));
     return {
       min: num(els.min), max: num(els.max), size: Number(els.size.value), count: num(els.count),
-      freeCenter: els.freeCenter.checked, design: els.design.value,
+      freeCenter: els.freeCenter.checked, sayings: els.sayings.checked, design: els.design.value,
       title: els.title.value.trim(), perPage: Number(els.perPage.value),
     };
   }
@@ -68,12 +68,33 @@
       grid.appendChild(d);
     }));
     root.appendChild(grid);
+    if (s.sayings) {
+      const say = document.createElement('div');
+      say.className = 'card-saying';
+      say.textContent = window.SPRUECHE[Math.floor(Math.random() * window.SPRUECHE.length)];
+      root.appendChild(say);
+    }
     const foot = document.createElement('div');
     foot.className = 'card-foot';
     foot.textContent = 'Karte Nr. 1';
     root.appendChild(foot);
 
     els.preview.replaceChildren(root);
+  }
+
+  /** Verteilt die Sprüche gemischt; Wiederholung erst, wenn alle einmal dran waren. */
+  function assignSayings(cards) {
+    let pool = [];
+    cards.forEach((card) => {
+      if (pool.length === 0) {
+        pool = window.SPRUECHE.slice();
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+      }
+      card.saying = pool.pop();
+    });
   }
 
   function refresh() {
@@ -100,6 +121,7 @@
     setTimeout(() => {
       try {
         const cards = Bingo.generateCards(s);
+        if (s.sayings) assignSayings(cards);
         const doc = BingoPdf.build(window.jspdf.jsPDF, cards, s);
         doc.save(`bingo-${s.count}-karten-${s.size}x${s.size}.pdf`);
         const pages = Math.ceil(s.count / s.perPage);

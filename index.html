@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bingo-Karten-Generator</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <main class="wrap">
@@ -36,6 +36,7 @@
             </select>
           </label>
           <label class="check"><input type="checkbox" id="freeCenter" checked> Freifeld in der Mitte <span class="hint">(nur bei ungerader Größe)</span></label>
+          <label class="check"><input type="checkbox" id="sayings"> Glückskeks-Spruch <span class="hint">(klein unter jeder Karte)</span></label>
           <label>Anzahl Karten <input type="number" id="count" value="55" min="1" step="1" required></label>
         </fieldset>
 
@@ -76,8 +77,9 @@
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="bingo.js?v=4"></script>
-  <script src="pdf.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="sprueche.js?v=5"></script>
+  <script src="bingo.js?v=5"></script>
+  <script src="pdf.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

@@ -79,3 +79,6 @@ button.secondary:hover { background: #e2e2e2; }
 .card.christmas .card-grid .head { background: #b22222; color: #fff; }
 .card.christmas .card-grid .free { background: #fff; font-size: clamp(1.4rem, 5vw, 2.2rem); }
 .card.christmas .card-foot::before { content: "★ ★ ★"; float: left; color: #d4af37; }
+
+.card-saying { text-align: center; font-style: italic; font-size: 0.8rem; color: #777; margin-top: 6px; }
+.card.christmas .card-saying { color: #96704f; }

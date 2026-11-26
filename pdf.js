@@ -113,7 +113,8 @@
     const titleU = title ? 0.85 : 0;
     const headerU = showHeader ? 0.85 : 0;
     const footerU = 0.4;
-    const totalU = titleU + headerU + size + footerU;
+    const sayingU = card.saying ? 0.42 : 0;
+    const totalU = titleU + headerU + size + sayingU + footerU;
     const cell = Math.min((box.w - 2 * pad) / size, (box.h - 2 * pad) / totalU);
 
     const gridW = cell * size;
@@ -207,6 +208,25 @@
     doc.setLineWidth(cell * 0.04);
     doc.rect(x0, y, gridW, gridW, 'S');
     y += gridW;
+
+    // Glückskeks-Spruch
+    if (card.saying) {
+      doc.setFont('helvetica', 'italic');
+      doc.setTextColor(...theme.footer);
+      // Erst einzeilig verkleinern; ab der Größe, bei der zwei Zeilen hineinpassen, umbrechen.
+      const twoLineMax = cell * sayingU * 0.36 * MM_TO_PT;
+      let fs = cell * sayingU * 0.5 * MM_TO_PT;
+      let lines;
+      for (;;) {
+        doc.setFontSize(fs);
+        lines = doc.splitTextToSize(card.saying, gridW);
+        if (lines.length === 1 || (lines.length === 2 && fs <= twoLineMax) || fs <= 4) break;
+        fs -= 0.25;
+      }
+      doc.text(lines, x0 + gridW / 2, y + cell * sayingU * (lines.length > 1 ? 0.38 : 0.6),
+        { align: 'center', baseline: 'middle', lineHeightFactor: 1.15 });
+      y += cell * sayingU;
+    }
 
     // Fußzeile: Kartennummer
     doc.setFont('helvetica', 'normal');
