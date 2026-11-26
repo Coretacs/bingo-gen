@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bingo-Karten-Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Bingo-Karten-Generator</h1>
+      <p class="sub">Einzigartige Bingo-Karten erstellen und als PDF zum Ausdrucken herunterladen.</p>
+    </header>
+
+    <div class="layout">
+      <form id="settings" class="panel" novalidate>
+        <fieldset>
+          <legend>Zahlenbereich</legend>
+          <div class="row">
+            <label>Von <input type="number" id="min" value="1" min="0" step="1" required></label>
+            <label>Bis <input type="number" id="max" value="99" min="1" step="1" required></label>
+          </div>
+          <p class="hint" id="rangeInfo"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Karte</legend>
+          <label>Größe
+            <select id="size">
+              <option value="3">3 × 3</option>
+              <option value="4">4 × 4</option>
+              <option value="5" selected>5 × 5</option>
+              <option value="6">6 × 6</option>
+              <option value="7">7 × 7</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="freeCenter" checked> Freifeld in der Mitte <span class="hint">(nur bei ungerader Größe)</span></label>
+          <label>Anzahl Karten <input type="number" id="count" value="55" min="1" step="1" required></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Gestaltung</legend>
+          <label>Design
+            <select id="design">
+              <option value="neutral">Neutral</option>
+              <option value="christmas" selected>Weihnachtlich</option>
+            </select>
+          </label>
+          <label>Titel <span class="hint">(optional)</span>
+            <input type="text" id="title" maxlength="40" placeholder="Standard je nach Design">
+          </label>
+          <label>Karten pro A4-Seite
+            <select id="perPage">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="4">4</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <p id="error" class="error" role="alert" hidden></p>
+        <button type="submit" id="generate">PDF erstellen</button>
+        <p class="hint" id="status"></p>
+      </form>
+
+      <section class="panel preview-panel">
+        <div class="preview-head">
+          <h2>Vorschau</h2>
+          <button type="button" id="shuffle" class="secondary">Neue Beispielkarte</button>
+        </div>
+        <div id="preview"></div>
+        <p class="hint">Beispiel – im PDF ist jede Karte anders.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="bingo.js"></script>
+  <script src="pdf.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
