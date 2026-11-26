@@ -1,5 +1,5 @@
 /*
- * PDF-Ausgabe der Bingo-Karten mit jsPDF (Vektorgrafik, A4 hochkant).
+ * PDF-Ausgabe der Bingo-Karten mit jsPDF (Vektorgrafik, A4; bei 2 Karten pro Seite im Querformat).
  * Browser: window.BingoPdf.build(jsPDF, cards, options)
  */
 (function (root) {
@@ -222,24 +222,30 @@
 
   // ---------- Seitenlayout ----------
 
-  function slots(perPage) {
+  /**
+   * Seitenlayout: 1 Karte hochkant, 2 Karten nebeneinander im Querformat,
+   * 4 Karten als 2×2 hochkant.
+   */
+  function layout(perPage) {
     const m = 8; // Rand innerhalb jedes Feldes
-    const grid = perPage === 1 ? [1, 1] : perPage === 2 ? [1, 2] : [2, 2];
-    const [cols, rows] = grid;
-    const w = PAGE_W / cols, h = PAGE_H / rows;
-    const out = [];
+    const landscape = perPage === 2;
+    const pw = landscape ? PAGE_H : PAGE_W;
+    const ph = landscape ? PAGE_W : PAGE_H;
+    const [cols, rows] = perPage === 1 ? [1, 1] : perPage === 2 ? [2, 1] : [2, 2];
+    const w = pw / cols, h = ph / rows;
+    const boxes = [];
     for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) out.push({ x: c * w + m, y: r * h + m, w: w - 2 * m, h: h - 2 * m });
+      for (let c = 0; c < cols; c++) boxes.push({ x: c * w + m, y: r * h + m, w: w - 2 * m, h: h - 2 * m });
     }
-    return { boxes: out, cols, rows };
+    return { boxes, cols, rows, pw, ph, orientation: landscape ? 'landscape' : 'portrait' };
   }
 
-  function cutLines(doc, cols, rows) {
+  function cutLines(doc, L) {
     doc.setDrawColor(180, 180, 180);
     doc.setLineWidth(0.2);
     doc.setLineDashPattern([2, 2], 0);
-    for (let c = 1; c < cols; c++) doc.line((PAGE_W / cols) * c, 0, (PAGE_W / cols) * c, PAGE_H);
-    for (let r = 1; r < rows; r++) doc.line(0, (PAGE_H / rows) * r, PAGE_W, (PAGE_H / rows) * r);
+    for (let c = 1; c < L.cols; c++) doc.line((L.pw / L.cols) * c, 0, (L.pw / L.cols) * c, L.ph);
+    for (let r = 1; r < L.rows; r++) doc.line(0, (L.ph / L.rows) * r, L.pw, (L.ph / L.rows) * r);
     doc.setLineDashPattern([], 0);
   }
 
@@ -251,15 +257,15 @@
   function build(jsPDF, cards, opts) {
     const theme = THEMES[opts.design] || THEMES.neutral;
     const perPage = [1, 2, 4].includes(opts.perPage) ? opts.perPage : 2;
-    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-    const { boxes, cols, rows } = slots(perPage);
+    const L = layout(perPage);
+    const doc = new jsPDF({ orientation: L.orientation, unit: 'mm', format: 'a4' });
     cards.forEach((card, i) => {
       const slot = i % perPage;
       if (slot === 0) {
         if (i > 0) doc.addPage();
-        if (perPage > 1) cutLines(doc, cols, rows);
+        if (perPage > 1) cutLines(doc, L);
       }
-      drawCard(doc, card, boxes[slot], opts, theme);
+      drawCard(doc, card, L.boxes[slot], opts, theme);
     });
     doc.setProperties({ title: 'Bingo-Karten', creator: 'Bingo-Generator' });
     return doc;

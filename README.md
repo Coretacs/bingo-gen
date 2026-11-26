@@ -8,7 +8,7 @@ Erzeugt beliebig viele **unterschiedliche** Bingo-Karten direkt im Browser und l
 - **Freifeld** in der Mitte (bei ungerader Größe)
 - **Anzahl Karten** – jede Karte ist garantiert einzigartig und nummeriert
 - **Design**: Neutral oder Weihnachtlich
-- **Titel** (optional) und **1 / 2 / 4 Karten pro Seite** (mit Schnittlinien)
+- **Titel** (optional) und **1 / 2 / 4 Karten pro Seite** (2 pro Seite im Querformat nebeneinander, mit Schnittlinien)
 
 ## Spaltenregel
 Der Zahlenbereich wird gleichmäßig auf die Spalten verteilt, wie beim klassischen Bingo.
